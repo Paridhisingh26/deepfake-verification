@@ -23,8 +23,8 @@ def analyze_image(image):
 
 def fact_check(text):
     api_url = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
-    API_KEY = os.getenv("AIzaSyCC_FBybCm-dwU-TcuibnAvxOcISCiDz9c")  # set this in your environment
-    params = {"query": text, "key": AIzaSyCC_FBybCm-dwU-TcuibnAvxOcISCiDz9c}
+    API_KEY = st.secrets["FACT_CHECK_API_KEY"]# set this in your environment
+    params = {"query": text, "key": API_KEY}
     response = requests.get(api_url, params=params)
     if response.status_code == 200:
         data = response.json()
